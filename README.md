@@ -34,10 +34,26 @@
 
 ## 配置
 
-复制示例配置：
+复制示例配置生成本机私有配置文件：
 
 ```bash
 cp .env.example .env
+```
+
+如果你的部署目录里没有 `.env.example`，说明你拉到的是旧版本或文件没有被提交；可以直接手动创建 `.env`：
+
+```bash
+nano .env
+```
+
+然后把下面这段填进去并修改为自己的值：
+
+```dotenv
+SIMPFUN_INSTANCE_ID=你的实例ID
+SIMPFUN_AUTHORIZATION=你的Authorization
+SIMPFUN_WEB_TOKEN=你的面板口令
+SIMPFUN_WEB_HOST=127.0.0.1
+SIMPFUN_WEB_PORT=8080
 ```
 
 编辑 `.env`：
@@ -99,8 +115,8 @@ python3 simpfun_status.py kill
 
 ```bash
 cd /opt
-git clone https://github.com/你的用户名/你的仓库名.git simpfun_web
-cd simpfun_web
+git clone https://github.com/OctoberPrayRain/Simpfun_External.git
+cd Simpfun_External
 cp .env.example .env
 nano .env
 ```
@@ -120,9 +136,9 @@ After=network.target
 
 [Service]
 Type=simple
-WorkingDirectory=/opt/simpfun_web
-EnvironmentFile=/opt/simpfun_web/.env
-ExecStart=/usr/bin/python3 /opt/simpfun_web/app.py
+WorkingDirectory=/opt/Simpfun_External
+EnvironmentFile=/opt/Simpfun_External/.env
+ExecStart=/usr/bin/python3 /opt/Simpfun_External/app.py
 Restart=always
 RestartSec=3
 
